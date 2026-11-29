@@ -73,11 +73,44 @@ The above histogram shows the distribution of game length in 2022 professional m
   height="600"
   frameborder="0"
 ></iframe>
-The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15 minute mark, even small gold leads could be a meaningful advantage. 
+The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15-minute mark, even small gold leads could be a meaningful advantage. 
 ### Bivariate Analysis
 
+<iframe
+  src="first_objective_win_rates.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
+The above bar chart shows the win rate of the teams that got each of the four first objectives vs. the teams that didn't. Naturally, because every game has one team that got the objective and one that didn't, each pair of bars adds up to 1. The blue bar is for the win rate of the team that got the first objective and orange bar is for the teams that didn't. This shows that securing any of the four first objectives correlates with winning more often. This doesn't prove causality as it could be that stronger teams are naturally better at taking first objectives than weaker teams. The gap is about 61% to 39% for first blood, 58% to 42% for first dragon, 58% to 42% for first herald, and 68% to 32% for first tower. One thing that stands out is that first tower has the largest gap and the gaps for first dragon and first herald are nearly identical. 
 
+<iframe
+  src="gold_difference_by_result.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+The above boxplot shows the distribution of gold difference at the 15-minute mark, split into winning and losing teams. We can see that the winners' median is about +1,500 gold and the losers' median is correspondingly behind. Because each game has one winner and loser, the gold differences of the two are just mirror images. The two boxes barely overlap so this shows that early gold difference could be a strong predictor for who wins the game. The winners' box sits almost entirely above 0, showing that the difference in gold is strongly associated with winning. The dots do show that some teams manage to win despite having a large gold deficit 15 minutes into the game. 
+
+### Interesting Aggregates
+
+Win rate by first Herald and first blood combination:
+
+|                 |   No first blood |   First blood |
+|:----------------|-----------------:|--------------:|
+| No first Herald |             0.33 |          0.53 |
+| First Herald    |             0.47 |          0.67 |
+
+Number of team-games in each combination:
+
+|                 |   No first blood |   First blood |
+|:----------------|-----------------:|--------------:|
+| No first Herald |             6021 |          4613 |
+| First Herald    |             4625 |          6003 |
+
+The first table shows the win rate by first herald and first blood combination. We can see that teams that neither got first blood nor first herald only won 33% of the games and the teams that got both first herald and first blood won 67% of the games. The teams that only got first blood but not first herald or first herald but not first blood ended up having win rates of 53% and 47% respectively. This suggests that when one team gets first blood and one team gets first herald, the team that got first blood wins slightly more. The second table is a count of the number of team games in each situation. We can see that each cell has over 4500 team-games, so we know that the win rates from above come from a decently large sample size. Moreover, we can see that more teams got either both of the first objectives or none of the first objectives. This suggests that teams that get first blood also tend to get first herald, which supports the idea that teams that get ahead early tend to keep taking objectives and getting even more ahead.  
 
 ## Assessment of Missingness
 
