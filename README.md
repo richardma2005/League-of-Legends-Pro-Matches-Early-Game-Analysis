@@ -40,6 +40,48 @@ The columns relevant to my question are:
 
 ## Data Cleaning and Exploratory Data Analysis
 
+### Data Cleaning
+For my cleaning, I did several things:
+- I kept only the team rows and discarded all the player rows. My question is about teams and all the information that I need is already in the team rows, since team-level stats like firstherald are only recorded on the team-summary rows. The player rows would end up double counting statistics.
+- I converted all the true/false columns to pandas nullable booleans so that missing values are kept as missing.
+- I converted all the dates to pandas timestamps.
+- I converted all the game lengths from seconds to minutes to be easier to read and analyze. 
+- I marked all the rows that have complete data with True and all rows with partial data with False. I did this since about 15% of the games have partial data only, mainly because some leagues, like the LPL, don't report all the data. I only marked them and didn't fill in any missing values because I will be dealing with missingness in the Assessment of Missingness section.- I kept only columns that would be relevant to answering my questions.
+- I also kept the barons column to use in my missingness analysis.
+
+The head of my cleaned dataframe is shown below with a subset of the most relevant columns:
+
+| gameid                | league   | side   | result   |   gamelength_min | firstblood   | firstherald   | firsttower   |   golddiffat15 | complete   |
+|:----------------------|:---------|:-------|:---------|-----------------:|:-------------|:--------------|:-------------|---------------:|:-----------|
+| ESPORTSTMNT01_2690210 | LCKC     | Blue   | False    |            28.55 | True         | True          | True         |            107 | True       |
+| ESPORTSTMNT01_2690210 | LCKC     | Red    | True     |            28.55 | False        | False         | False        |           -107 | True       |
+| ESPORTSTMNT01_2690219 | LCKC     | Blue   | False    |            35.23 | False        | True          | False        |          -1763 | True       |
+| ESPORTSTMNT01_2690219 | LCKC     | Red    | True     |            35.23 | True         | False         | True         |           1763 | True       |
+| 8401-8401_game_1      | LPL      | Blue   | True     |            22.75 | False        | <NA>          | True         |            nan | False      |
+
+### Univariate Analysis
+
+<iframe
+  src="gamelength_histogram.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+
+The above histogram shows the distribution of game length in 2022 professional matches. The games are in minutes with one count per game. The histogram shows that most games last roughly 26-37 minutes, with a typical game being around 31 minutes long. Very short games (13 minutes) and very long games (60 minutes) are incredibly rare. The tail on this histogram is longer on the right side, meaning this is a bit right skewed. This shows that the few games that run longer than usual run much longer, while very short games are less extreme.
+
+<iframe
+  src="gold_lead_histogram.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+
+The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15 minute mark, even small gold leads could be a meaningful advantage. 
+
+
 ## Assessment of Missingness
 
 ## Hypothesis Testing
