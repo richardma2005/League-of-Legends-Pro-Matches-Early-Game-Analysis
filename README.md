@@ -62,7 +62,7 @@ The head of my cleaned dataframe is shown below with a subset of the most releva
 <iframe
   src="gamelength_histogram.html"
   width="800"
-  height="470"
+  height="450"
   frameborder="0"
 ></iframe>
 The above histogram shows the distribution of game length in 2022 professional matches. The games are in minutes with one count per game. The histogram shows that most games last roughly 26-37 minutes, with a typical game being around 31 minutes long. Very short games (13 minutes) and very long games (60 minutes) are incredibly rare. The tail on this histogram is longer on the right side, meaning this is a bit right skewed. This shows that the few games that run longer than usual run much longer, while very short games are less extreme.
@@ -70,7 +70,7 @@ The above histogram shows the distribution of game length in 2022 professional m
 <iframe
   src="gold_lead_histogram.html"
   width="800"
-  height="470"
+  height="450"
   frameborder="0"
 ></iframe>
 The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15-minute mark, even small gold leads could be a meaningful advantage. 
@@ -79,7 +79,7 @@ The above histogram shows the size of gold lead of the leading team (regardless 
 <iframe
   src="first_objective_win_rates.html"
   width="800"
-  height="470"
+  height="450"
   frameborder="0"
 ></iframe>
 
@@ -88,7 +88,7 @@ The above bar chart shows the win rate of the teams that got each of the four fi
 <iframe
   src="gold_difference_by_result.html"
   width="800"
-  height="470"
+  height="450"
   frameborder="0"
 ></iframe>
 
