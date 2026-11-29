@@ -4,7 +4,6 @@
 ## Introduction
 
 League of Legends (LoL) is a popular Multiplayer Online Battle Arena (MOBA) game developed by Riot Games. It has millions of players worldwide playing daily and watching competitive games. With professional LoL players, such as Faker, becoming mainstream celebrities, it is natural that people are interested in the intricacies of the game and how it affects the outcome. This project uses Oracle's Elixir data on professional League of Legends matches from 2022, containing information on players and teams from 12,519 (150228 rows of data) competitive LoL matches. 
-
 ### The Question
 
 When thinking about LoL professional matches and looking at the dataset, many questions come to mind:
@@ -37,7 +36,6 @@ The columns relevant to my question are:
 - `goldat15`, `opp_goldat15`: These columns tell us the amount of gold the team and the opponent had at 15 minutes respectively.
 - `datacompleteness`: This column tells us whether the game has complete data or only partial data (partial games don't have the 15-minute stats, which my prediction model relies on).
 
-
 ## Data Cleaning and Exploratory Data Analysis
 
 ### Data Cleaning
@@ -67,8 +65,6 @@ The head of my cleaned dataframe is shown below with a subset of the most releva
   height="600"
   frameborder="0"
 ></iframe>
-
-
 The above histogram shows the distribution of game length in 2022 professional matches. The games are in minutes with one count per game. The histogram shows that most games last roughly 26-37 minutes, with a typical game being around 31 minutes long. Very short games (13 minutes) and very long games (60 minutes) are incredibly rare. The tail on this histogram is longer on the right side, meaning this is a bit right skewed. This shows that the few games that run longer than usual run much longer, while very short games are less extreme.
 
 <iframe
@@ -77,9 +73,10 @@ The above histogram shows the distribution of game length in 2022 professional m
   height="600"
   frameborder="0"
 ></iframe>
-
-
 The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15 minute mark, even small gold leads could be a meaningful advantage. 
+### Bivariate Analysis
+
+
 
 
 ## Assessment of Missingness
