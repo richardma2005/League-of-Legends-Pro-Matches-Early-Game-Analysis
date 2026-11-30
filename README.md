@@ -3,7 +3,7 @@
 
 ## Introduction
 
-League of Legends (LoL) is a popular Multiplayer Online Battle Arena (MOBA) game developed by Riot Games. It has millions of players worldwide playing daily and watching competitive games. With professional LoL players, such as Faker, becoming mainstream celebrities, it is natural that people are interested in the intricacies of the game and how it affects the outcome. This project uses Oracle's Elixir data on professional League of Legends matches from 2022, containing information on players and teams from 12,519 (150228 rows of data) competitive LoL matches. 
+League of Legends (LoL) is a popular Multiplayer Online Battle Arena (MOBA) game developed by Riot Games. It has millions of players worldwide playing daily and watching competitive games. With professional LoL players, such as Faker, becoming mainstream celebrities, it is natural that people are interested in the intricacies of the game and how it affects the outcome. This project uses Oracle's Elixir data on professional League of Legends matches from 2022, containing information on players and teams from 12,519 (150228 rows of data) competitive matches. 
 ### The Question
 
 When thinking about LoL professional matches and looking at the dataset, many questions come to mind:
@@ -40,6 +40,7 @@ The columns relevant to my question are:
 
 ### Data Cleaning
 For my cleaning, I did several things:
+
 - I kept only the team rows and discarded all the player rows. My question is about teams and all the information that I need is already in the team rows, since team-level stats like firstherald are only recorded on the team-summary rows. The player rows would end up double counting statistics.
 - I converted all the true/false columns to pandas nullable booleans so that missing values are kept as missing.
 - I converted all the dates to pandas timestamps.
@@ -113,6 +114,42 @@ Number of team-games in each combination:
 The first table shows the win rate by first herald and first blood combination. We can see that teams that neither got first blood nor first herald only won 33% of the games and the teams that got both first herald and first blood won 67% of the games. The teams that only got first blood but not first herald or first herald but not first blood ended up having win rates of 53% and 47% respectively. This suggests that when one team gets first blood and one team gets first herald, the team that got first blood wins slightly more. The second table is a count of the number of team games in each situation. We can see that each cell has over 4500 team-games, so we know that the win rates from above come from a decently large sample size. Moreover, we can see that more teams got either both of the first objectives or none of the first objectives. This suggests that teams that get first blood also tend to get first herald, which supports the idea that teams that get ahead early tend to keep taking objectives and getting even more ahead.  
 
 ## Assessment of Missingness
+
+### NMAR Analysis
+
+One column that could be NMAR would be ban5. This column describes a team's 5th banned champion in a match. For context each team is allowed to ban 5 champions before each match starts, totalling to 10. The missing values for ban5 are likely NMAR when previous bans (ban 1-4) are recorded. There are a few reasons on why this could be the case:
+- A team timed out during the ban phase and missed a ban. In a competitive match, each team gets 30 seconds to pick a champion to ban. In such a high pressure environment it is highly plausible that a team just timed out and didn't ban a champion in time.
+- A team was penalized in a way where a ban was made unavailable to them. This has happened in the past before where a team exploited an unintentional glitch and was penalized in this way as a result. 
+- A team intentionally let the timer run out and didn't ban a 5th champion though this is rare. This could be because they wanted a champion to stay unbanned for their own use. 
+
+In each of these three cases, the value is missing because the 5th ban doesn't exist. This means that whether the value is missing depends on the missing value itself rather than another column. This makes it NMAR. This is only NMAR for the ban5 values that are missing when previous bans are recorded. There are 444 total missing values in ban5 but only 112 fit this. The other 332 are missing when all bans are missing. They are missing mostly for the LDL or DCup league, making this likely MAR (depending on league). Extra data that could make this MAR would be if I had data describing why each ban is missing (if it was skipped, accidentally timed out, or penalized). 
+
+### Missingness Dependency
+
+#### An Example of a Column That the Missingness of golddiffat15 Depends On
+
+For this section, we will be looking at the missingness of golddiffat15. This column describes the difference in gold between two teams at the 15-minute mark in a competitive game. We can see that 15.1% of all values in this column are missing. From the permutation test, I use the TVD test statistic and I use the following hypotheses:
+- Null Hypothesis: The distribution of league is the same whether or not golddiffat15 is missing.
+- Alternative Hypothesis: The distribution of league is different when golddiffat15 is missing compared to when it is not missing. 
+
+The observed TVD was 0.9926 and p-value was 0.0000, which would be significant at the 0.05 significance level. Therefore we can reject the null hypothesis. The missingness of the column golddiffat15 is likely dependent on the column, league. This suggests that the mechanism for missingness is MAR. 
+
+<iframe
+  src="missingness_of_golddiffat15_for_each_league.html"
+  width="1440"
+  height="400"
+  frameborder="0"
+></iframe>
+
+The above bar chart shows the distribution of leagues for rows where golddiffat15 is missing and when golddiffat15 is not missing. When golddiffat15 is missing, the rows that are missing are almost entirely from four different leagues: LDL (around 50%), LPL (around 42%), DCup and ASCI (both about 4%). When values are not missing in this column, the rows are spread across all the leagues (not including the four mentioned), with those four leagues not making an appearance at all. The remaining missing values belong to the WLDs league (0.7%), which is the World Championship with many leagues playing against each other. As shown above, all of the missing values from WLDs belong to teams in the LPL league. Since the two groups are almost entirely different, TVD ends up being close to 1, which matches the permutation test that was performed above. This supports the idea that the missingness of golddiffat15 depends on which league the game was played in. 
+
+#### An Example of a Column That the Missingness of golddiffat15 Doesn't Depend On
+
+Here, I tested whether the missingness of golddiffat15 depends on the barons column (the number of barons that were killed by the team in each game). I used the absolute difference in mean baron kills between the missing and non-missing groups as my test statistic. I use the hypotheses:
+- Null Hypothesis: The mean number of baron kills is the same whether golddiffat15 is missing or not.
+- Alternative Hypothesis: The mean number of baron kills is different when golddiffat15 is missing compared to when it is not missing. 
+
+From the results above, we can see that teams killed an average of 0.661 barons when golddiffat15 was missing and 0.676 when it was not missing. The observed value was 0.0144 and the p-value was 0.254. This p-value is above the significance level of 0.05, so I fail to reject the null hypothesis. This means that there is no evidence that the missingness of golddiffat15 is dependent on the barons column. This makes sense because the amount of barons killed in the game should not affect the missingness of the difference in gold by the 15-minute mark. As we saw above, it was dependent on which league the game was played in. 
 
 ## Hypothesis Testing
 
