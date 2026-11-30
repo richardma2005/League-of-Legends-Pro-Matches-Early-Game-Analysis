@@ -49,6 +49,8 @@ For my cleaning, I did several things:
 - I kept only columns that would be relevant to answering my questions.
 - I also kept the `barons` column to use in my missingness analysis.
 
+These choices impacted the rest of my project. Using team rows means every game counts exactly twice where there is one row per team, which is why I later shuffle labels by game. The `complete` column determines which games can be used as only rows marked with complete contain 15-minute data that I use. Keeping partial games still lets me study missingness effectively. 
+
 The head of my cleaned dataframe is shown below with a subset of the most relevant columns:
 
 | gameid                | league   | side   | result   |   gamelength_min | firstblood   | firstherald   | firsttower   |   golddiffat15 | complete   |
