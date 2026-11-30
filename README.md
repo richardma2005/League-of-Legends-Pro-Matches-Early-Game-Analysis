@@ -177,7 +177,27 @@ Since the p-value is well under 0.05 (at the 5% significance level), I reject th
 
 ## Framing a Prediction Problem
 
+**Prediction Problem:** Whether a team wins the game using only information we know 15 minutes into the game.
+
+**Problem Type:** Binary Classification
+
+**Response Variable:** The column, result. I chose this because it connects to my work in the previous sections about first objectives very well. I want to know how important the first 15 minutes of each game is to the outcome. 
+
+**Metric for Evaluation: Accuracy.** I chose accuracy because there are only 2 outcomes for each game where only 1 team can win and 1 team can lose, meaning that the number of wins equals the number of losses. Because the proportions are equal, accuracy wouldn't be misleading and would be a good metric. I chose this over F1 score because F1 score is more used for datasets with class imbalances. As we already discussed, the classes here are already perfectly balanced so there is no need. 
+
+**Considerations to Time of Prediction:** For this, I can only use the "at15" columns which are columns describing stats at the 15-minute mark. This includes columns like golddiff, xpdiff, csdiff, kills, opp_kills, gold, and opp_gold. I can also use side, league, playoffs, teamname, and date though it is debatable how useful some of those columns could be. Additionally, I can also use firstdragon, firstblood, and firstherald as these are usually taken before the 15-minute mark. Some columns that could be unusable are firsttower (mostly happens within the first 15 minutes but could also happen later), result (the thing I'm predicting), gamelength_min, and barons (spawns after 20 minutes). 
+
+I will only use complete games since partial games don't have stats for the 15-minute mark.
+
 ## Baseline Model
+
+For my baseline model, I use a decision tree classifier with a maximum depth of 3, which predicts whether a team wins the game only using two pieces of information available at the 15-minute mark of the game. The two features I use are:
+- `golddiffat15` (quantitative): The numbers are left as it is, since scaling is not necessary for decision trees.
+- `side` (nominal): This is which side the team is on (blue or red). I one-hot encoded it with drop=first, which turns it into a single 0/1 column, due to the second column being redundant. 
+
+In total there is 1 quantitative feature, 1 nominal feature, and 0 ordinal features. All the steps that I perform are using a single sklearn pipeline. I made sure to limit the depth of the tree to 3 so it doesn't overfit by memorizing individual games. I used a 75/25 train/test split, splitting by game such that both teams' rows from a game are kept on the same split.
+
+After fitting the model, the accuracy when predicting on the training set was 73.82% and the accuracy when predicting on the held-out testing set was a little higher at 75.49% accuracy. I think that as a baseline model, it is reasonable but still limited. It's far better than the 50% you would get from just guessing. The training and testing sets are very close in accuracy so it doesn't appear to be overfitting. The decision tree is essentially predicting teams to win if they are ahead in gold at the 15-minute mark as the teams ahead at the 15-minute mark won about 74% of the time as I found in Step 2 (almost the same as the model's accuracy). Since the model ignores pretty much every other factor about the early game, such as kills, experience, and farming pace, there is still room to improve. 
 
 ## Final Model
 
