@@ -208,7 +208,7 @@ For my final model, I chose to use a random forest classifier, which trains many
 
 For the features, I kept `golddiffat15` and `side` from the baseline (with the same processing) and added:
 - `kill_diff15`: This is an engineered feature that is calculated by subtracting the opponent's kills from your own kills at 15 minutes. This can be helpful as although we have gold, it doesn't tell us anything about which team has been winning more fights. 
-- `gold_share15`: This is an engineered feature that is the amount of gold a team has relative to the total amount of gold across both teams at 15 minutes. This gives us a better idea of how well a team is doing in gold relative to that specific game. For example, a 2,000 gold lead would be more impactful in a slow game as opposed to a fast game. 
+- `gold_share15`: This is an engineered feature that is the amount of gold a team has relative to the total amount of gold across both teams at 15 minutes. This gives us a better idea of how well a team is doing in gold relative to that specific game. For example, a 2,000 gold lead would be more impactful in low gold game than in a high gold game.
 - `xpdiffat15` and `csdiffat15`: The XP difference determines the levels of champions and CS difference shows how many minions and monsters a team kills, essentially giving us information about lane control. Both of these statistics are not covered by gold difference alone.
 - `league`: Some leagues may differ in their play style and how often early leads turn into wins. This can give us additional information on how the model should predict. I one-hot encoded this feature
 
