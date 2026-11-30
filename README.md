@@ -59,7 +59,7 @@ The head of my cleaned dataframe is shown below with a subset of the most releva
 | ESPORTSTMNT01_2690210 | LCKC     | Red    | True     |            28.55 | False        | False         | False        |           -107 | True       |
 | ESPORTSTMNT01_2690219 | LCKC     | Blue   | False    |            35.23 | False        | True          | False        |          -1763 | True       |
 | ESPORTSTMNT01_2690219 | LCKC     | Red    | True     |            35.23 | True         | False         | True         |           1763 | True       |
-| 8401-8401_game_1      | LPL      | Blue   | True     |            22.75 | False        | <NA>          | True         |            nan | False      |
+| 8401-8401_game_1      | LPL      | Blue   | True     |            22.75 | False        | nan          | True         |            nan | False      |
 
 ### Univariate Analysis
 
