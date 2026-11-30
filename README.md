@@ -136,7 +136,7 @@ The observed TVD was 0.9926 and p-value was 0.0000 (none of the shuffles reached
 
 <iframe
   src="missingness_of_golddiffat15_for_each_league.html"
-  width="1200"
+  width="800"
   height="400"
   frameborder="0"
 ></iframe>
