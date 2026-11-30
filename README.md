@@ -136,7 +136,7 @@ The observed TVD was 0.9926 and p-value was 0.0000 (none of the shuffles reached
 
 <iframe
   src="missingness_of_golddiffat15_for_each_league.html"
-  width="800"
+  width="100%"
   height="400"
   frameborder="0"
 ></iframe>
@@ -152,6 +152,25 @@ Here, I tested whether the missingness of golddiffat15 depends on the barons col
 Teams killed an average of 0.661 barons when golddiffat15 was missing and 0.676 when it was not missing. The observed value was 0.0144 and the p-value was 0.254. This p-value is above the significance level of 0.05, so I fail to reject the null hypothesis. This means that there is no evidence that the missingness of golddiffat15 is dependent on the barons column. This makes sense because the amount of barons killed in the game should not affect the missingness of the difference in gold by the 15-minute mark. As we saw above, it was dependent on which league the game was played in. 
 
 ## Hypothesis Testing
+
+In this section, I will be doing a permutation test to determine whether the team that gets first herald wins the game more often. To do this, I will be using the proportion of games won by the first herald team as the test statistic and the following hypotheses:
+- Null Hypothesis: The team that gets first herald wins the game just as often as the team that doesn't get first herald. Any difference is due to random chance. 
+- Alternative Hypothesis: The team that gets first herald wins the game more often than the team that doesn't get first herald. 
+
+Due to the setup of a League of Legends game, only one team in a game can get first herald. As a result, I decided to shuffle the first herald label between the two teams participating in each game. This preserves the setup where only one team in each game gets first herald. The cell below displays the number of games played and the win rate of the team that got first herald.
+
+Since only one team in a game can get first Herald, I shuffled the first Herald label between the two teams within each game. This keeps the setup where exactly one team per game has first Herald, which shuffling across all rows would not. This test statistic fits the question directly: if first Herald didn't matter, the first Herald team should win about 50% of games.
+
+Across 10,628 games, the team that got first Herald won 58.25% of the time. In 10,000 simulations, the simulated win rates only ranged from about 0.48 to 0.52, so none reached the observed value, giving a p-value below 0.0001.
+
+<iframe
+  src="first_herald_hypothesis_test_distribution.html"
+  width="800"
+  height="400"
+  frameborder="0"
+></iframe>
+
+Since the p-value is well under 0.05, I reject the null hypothesis. The data suggests that the team that gets first Herald wins more often than chance would explain. This does not show causation, as the better team could simply be better at both taking first Herald and winning games.
 
 ## Framing a Prediction Problem
 
