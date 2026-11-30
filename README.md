@@ -235,3 +235,20 @@ The final model improves the test accuracy by about 0.6% (additive) with the tra
 The confusion matrix above shows that the model predicted 2,011 losses and 2,032 wins correctly. As for the mistakes, it predicted 647 wins (that were actually losses) and 626 losses (that were actually wins), almost an even split. Since the two kinds of errors are almost evenly split, the model isn't biased towards predicting a certain outcome. The errors are mostly because of comebacks or throws, or because of information that is only available after 15 minutes into the game. 
 
 ## Fairness Analysis
+
+For my fairness analysis, I will be doing a permutation test between two groups:
+- Group X: Playoff games
+- Group Y: Regular-season games
+
+I chose these two groups in particular because playoff games are usually played between more evenly matched teams, and with higher stakes. This means that early leads might be less reliable in playoff games. I will be running this analysis using accuracy as the evaluation metric as the classes are balanced. I will be using absolute difference in accuracy as my test statistic. My hypotheses are:
+- **Null Hypothesis**: The model is fair and the accuracy on playoff and regular-season games is roughly the same where any difference is due to random chance. 
+- **Alternative Hypothesis**: The model is unfair and the accuracy on playoff and regular-season games differ.
+
+<iframe
+  src="fairness_analysis.html"
+  width="800"
+  height="470"
+  frameborder="0"
+></iframe>
+
+The model was 74.90% accurate in playoff games and 76.33% accurate in regular-season games, with an observed accuracy gap of 0.0143. As seen above, the resulting p-value is 0.5115. At the 5% significance level, we fail to reject the null hypothesis, meaning that there is insufficient evidence that the model is unfair. As a note, when I conducted this analysis, I shuffled the playoff label between games, not rows. This is because both team rows of a game share a playoff status, meaning that their predictions are linked. 
