@@ -65,6 +65,7 @@ The head of my cleaned dataframe is shown below with a subset of the most releva
   width="100%"
   height="400"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 The above histogram shows the distribution of game length in 2022 professional matches. The games are in minutes with one count per game. The histogram shows that most games last roughly 26-37 minutes, with a typical game being around 31 minutes long. Very short games (13 minutes) and very long games (60 minutes) are incredibly rare. The tail on this histogram is longer on the right side, meaning this is a bit right skewed. This shows that the few games that run longer than usual run much longer, while very short games are less extreme.
 
@@ -73,6 +74,7 @@ The above histogram shows the distribution of game length in 2022 professional m
   width="100%"
   height="400"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15-minute mark, even small gold leads could be a meaningful advantage. 
 ### Bivariate Analysis
@@ -82,6 +84,7 @@ The above histogram shows the size of gold lead of the leading team (regardless 
   width="800"
   height="400"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
 The above bar chart shows the win rate of the teams that got each of the four first objectives vs. the teams that didn't. Naturally, because every game has one team that got the objective and one that didn't, each pair of bars adds up to 1. The blue bar is for the win rate of the team that got the first objective and orange bar is for the teams that didn't. This shows that securing any of the four first objectives correlates with winning more often. This doesn't prove causality as it could be that stronger teams are naturally better at taking first objectives than weaker teams. The gap is about 61% to 39% for first blood, 58% to 42% for first dragon, 58% to 42% for first herald, and 68% to 32% for first tower. One thing that stands out is that first tower has the largest gap and the gaps for first dragon and first herald are nearly identical. 
@@ -91,6 +94,7 @@ The above bar chart shows the win rate of the teams that got each of the four fi
   width="800"
   height="400"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
 The above boxplot shows the distribution of gold difference at the 15-minute mark, split into winning and losing teams. We can see that the winners' median is about +1,500 gold and the losers' median is correspondingly behind. Because each game has one winner and loser, the gold differences of the two are just mirror images. The two boxes barely overlap so this shows that early gold difference could be a strong predictor for who wins the game. The winners' box sits almost entirely above 0, showing that the difference in gold is strongly associated with winning. The dots do show that some teams manage to win despite having a large gold deficit 15 minutes into the game. 
@@ -153,11 +157,9 @@ Teams killed an average of 0.661 barons when golddiffat15 was missing and 0.676 
 
 ## Hypothesis Testing
 
-In this section, I will be doing a permutation test to determine whether the team that gets first herald wins the game more often. To do this, I will be using the proportion of games won by the first herald team as the test statistic and the following hypotheses:
-- Null Hypothesis: The team that gets first herald wins the game just as often as the team that doesn't get first herald. Any difference is due to random chance. 
-- Alternative Hypothesis: The team that gets first herald wins the game more often than the team that doesn't get first herald. 
-
-Due to the setup of a League of Legends game, only one team in a game can get first herald. As a result, I decided to shuffle the first herald label between the two teams participating in each game. This preserves the setup where only one team in each game gets first herald. The cell below displays the number of games played and the win rate of the team that got first herald.
+In this section, I will be doing a permutation test to determine whether the team that gets first herald wins the game more often. To do this, I will be using the proportion of games won by the first Herald team as the test statistic and the following hypotheses:
+- Null Hypothesis: The team that gets first Herald wins the game just as often as the team that doesn't get first Herald. Any difference is due to random chance. 
+- Alternative Hypothesis: The team that gets first Herald wins the game more often than the team that doesn't get first Herald. 
 
 Since only one team in a game can get first Herald, I shuffled the first Herald label between the two teams within each game. This keeps the setup where exactly one team per game has first Herald, which shuffling across all rows would not. This test statistic fits the question directly: if first Herald didn't matter, the first Herald team should win about 50% of games.
 
@@ -168,9 +170,10 @@ Across 10,628 games, the team that got first Herald won 58.25% of the time. In 1
   width="800"
   height="400"
   frameborder="0"
+  style="display: block; margin: 0 auto;"
 ></iframe>
 
-Since the p-value is well under 0.05, I reject the null hypothesis. The data suggests that the team that gets first Herald wins more often than chance would explain. This does not show causation, as the better team could simply be better at both taking first Herald and winning games.
+Since the p-value is well under 0.05 (at the 5% significance level), I reject the null hypothesis. The data suggests that the team that gets first Herald wins more often than chance would explain. This does not show causation, as the better team could simply be better at both taking first Herald and winning games.
 
 ## Framing a Prediction Problem
 
