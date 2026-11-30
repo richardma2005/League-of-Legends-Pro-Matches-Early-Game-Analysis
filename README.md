@@ -133,8 +133,8 @@ In each of these three cases, the value is missing because the 5th ban doesn't e
 #### An Example of a Column That the Missingness of golddiffat15 Depends On
 
 For this section, we will be looking at the missingness of golddiffat15. This column describes the difference in gold between two teams at the 15-minute mark in a competitive game. We can see that 15.1% of all values in this column are missing. From the permutation test, I use the TVD test statistic and I use the following hypotheses:
-- Null Hypothesis: The distribution of league is the same whether or not golddiffat15 is missing.
-- Alternative Hypothesis: The distribution of league is different when golddiffat15 is missing compared to when it is not missing. 
+- **Null Hypothesis**: The distribution of league is the same whether or not golddiffat15 is missing.
+- **Alternative Hypothesis**: The distribution of league is different when golddiffat15 is missing compared to when it is not missing. 
 
 The observed TVD was 0.9926 and p-value was 0.0000 (none of the shuffles reached the observed TVD), which would be significant at the 0.05 significance level. Therefore we can reject the null hypothesis. The missingness of the column golddiffat15 is likely dependent on the column, league. This suggests that the mechanism for missingness is MAR. 
 
@@ -150,16 +150,16 @@ The above bar chart shows the distribution of leagues for rows where golddiffat1
 #### An Example of a Column That the Missingness of golddiffat15 Doesn't Depend On
 
 Here, I tested whether the missingness of golddiffat15 depends on the barons column (the number of barons that were killed by the team in each game). I used the absolute difference in mean baron kills between the missing and non-missing groups as my test statistic. I use the hypotheses:
-- Null Hypothesis: The mean number of baron kills is the same whether golddiffat15 is missing or not.
-- Alternative Hypothesis: The mean number of baron kills is different when golddiffat15 is missing compared to when it is not missing. 
+- **Null Hypothesis**: The mean number of baron kills is the same whether golddiffat15 is missing or not.
+- **Alternative Hypothesis**: The mean number of baron kills is different when golddiffat15 is missing compared to when it is not missing. 
 
 Teams killed an average of 0.661 barons when golddiffat15 was missing and 0.676 when it was not missing. The observed value was 0.0144 and the p-value was 0.254. This p-value is above the significance level of 0.05, so I fail to reject the null hypothesis. This means that there is no evidence that the missingness of golddiffat15 is dependent on the barons column. This makes sense because the amount of barons killed in the game should not affect the missingness of the difference in gold by the 15-minute mark. As we saw above, it was dependent on which league the game was played in. 
 
 ## Hypothesis Testing
 
 In this section, I will be doing a permutation test to determine whether the team that gets first herald wins the game more often. To do this, I will be using the proportion of games won by the first Herald team as the test statistic and the following hypotheses:
-- Null Hypothesis: The team that gets first Herald wins the game just as often as the team that doesn't get first Herald. Any difference is due to random chance. 
-- Alternative Hypothesis: The team that gets first Herald wins the game more often than the team that doesn't get first Herald. 
+- **Null Hypothesis**: The team that gets first Herald wins the game just as often as the team that doesn't get first Herald. Any difference is due to random chance. 
+- **Alternative Hypothesis**: The team that gets first Herald wins the game more often than the team that doesn't get first Herald. 
 
 Since only one team in a game can get first Herald, I shuffled the first Herald label between the two teams within each game. This keeps the setup where exactly one team per game has first Herald, which shuffling across all rows would not. This test statistic fits the question directly: if first Herald didn't matter, the first Herald team should win about 50% of games.
 
@@ -200,5 +200,38 @@ In total there is 1 quantitative feature, 1 nominal feature, and 0 ordinal featu
 After fitting the model, the accuracy when predicting on the training set was 73.82% and the accuracy when predicting on the held-out testing set was a little higher at 75.49% accuracy. I think that as a baseline model, it is reasonable but still limited. It's far better than the 50% you would get from just guessing. The training and testing sets are very close in accuracy so it doesn't appear to be overfitting. The decision tree is essentially predicting teams to win if they are ahead in gold at the 15-minute mark as the teams ahead at the 15-minute mark won about 74% of the time as I found in Step 2 (almost the same as the model's accuracy). Since the model ignores pretty much every other factor about the early game, such as kills, experience, and farming pace, there is still room to improve. 
 
 ## Final Model
+
+For my final model, I chose to use a random forest classifier, which trains many decision trees on random samples of the data and combines their votes at the end. This was a natural next step to take with my base model being a decision tree. This usually makes the model more accurate and less likely to overfit. 
+
+For the features, I kept `golddiffat15` and `side` from the baseline and added:
+- `kill_diff15`: This is an engineered feature that is calculated by subtracting the opponent's kills from your own kills at 15 minutes. This can be helpful as although we have gold, it doesn't tell us anything about which team has been winning more fights. 
+- `gold_share15`: This is an engineered feature that is the amount of gold a team has relative to the total amount of gold across both teams at 15 minutes. This gives us a better idea of how well a team is doing in gold relative to that specific game. For example, a 2,000 gold lead would be more impactful in a slow game as opposed to a fast game. 
+- `xpdiffat15` and `csdiffat15`: The XP difference determines the levels of champions and CS difference shows how many minions and monsters a team kills, essentially giving us information about lane control. Both of these statistics are not covered by gold difference alone.
+- `league`: Some leagues may differ in their play style and how often early leads turn into wins. This can give us additional information on how the model should predict. 
+
+I didn't scale any of the features, since that has no effect on decision trees. For hyperparameters, I tuned (via GridSearchCV):
+- `max_depth`: How deep can the tree go, so that overfitting does not become a problem.
+- `min_samples_leaf`: The minimum number of team-games at the end of each branch, so that the tree doesn't try to fit many small and noisy groups.
+- `n_estimators`: The number of trees. Although more trees can be more stable in their predictions, it takes a longer time to train.
+
+I chose these hyperparameters using a 5-fold cross-validation on the training set only, so that information does not leak. I also split by game to make sure the games stay together. This is completely comparable to the baseline model as they used the same train and test sets. 
+
+After optimizing the hyperparameters via GridSearchCV, the best hyperparameters were `max_depth=None`, `min_samples_leaf=30`, and `n_estimators=100`. The cross-validation accuracy ended up being 74.4%. The table below describes the results of this model:
+
+| Model | Train accuracy | Test accuracy |
+|:--|--:|--:|
+| Baseline (decision tree, depth 3) | 73.8% | 75.5% |
+| Final (random forest) | 75.0% | 76.1% |
+
+The final model improves the test accuracy by about 0.6% (additive) with the train and test accuracy remaining close, so it doesn't appear to be overfitting. The improvement is fairly modest because the new features have overlap with gold difference. Kills, CS, and XP all generate or are related to gold, so `golddiffat15` already has some of their information to begin with. Another reason is that a lot of the defining moments for each game happen after the early game ends at around 15 minutes, such as Baron kills and comebacks. 
+
+<iframe
+  src="confusion_matrix.html"
+  width="800"
+  height="470"
+  frameborder="0"
+></iframe>
+
+The confusion matrix above shows that the model predicted 2,011 losses and 2,032 wins correctly. As for the mistakes, it predicted 647 wins (that were actually losses) and 626 losses (that were actually wins), almost an even split. Since the two kinds of errors are almost evenly split, the model isn't biased towards predicting a certain outcome. The errors are mostly because of comebacks or throws, or because of information that is only available after 15 minutes into the game. 
 
 ## Fairness Analysis
