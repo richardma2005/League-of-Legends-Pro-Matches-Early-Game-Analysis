@@ -3,7 +3,7 @@
 
 ## Introduction
 
-League of Legends (LoL) is a popular Multiplayer Online Battle Arena (MOBA) game developed by Riot Games. It has millions of players worldwide playing daily and watching competitive games. With professional LoL players, such as Faker, becoming mainstream celebrities, it is natural that people are interested in the intricacies of the game and how it affects the outcome. This project uses Oracle's Elixir data on professional League of Legends matches from 2022, containing information on players and teams from 12,519 (150228 rows of data) competitive matches. 
+League of Legends (LoL) is a popular Multiplayer Online Battle Arena (MOBA) game developed by Riot Games. It has millions of players worldwide playing daily and watching competitive games. With professional LoL players, such as Faker, becoming mainstream celebrities, it is natural that people are interested in the intricacies of the game and how it affects the outcome. This project uses Oracle's Elixir data on professional League of Legends matches from 2022, containing information on players and teams from 12,519 competitive matches. 
 ### The Question
 
 When thinking about LoL professional matches and looking at the dataset, many questions come to mind:
@@ -41,12 +41,13 @@ The columns relevant to my question are:
 ### Data Cleaning
 For my cleaning, I did several things:
 
-- I kept only the team rows and discarded all the player rows. My question is about teams and all the information that I need is already in the team rows, since team-level stats like firstherald are only recorded on the team-summary rows. The player rows would end up double counting statistics.
+- I kept only the team rows and discarded all the player rows. My question is about teams and all the information that I need is already in the team rows, since team-level stats like `firstherald` are only recorded on the team-summary rows. The player rows would end up double counting statistics.
 - I converted all the true/false columns to pandas nullable booleans so that missing values are kept as missing.
 - I converted all the dates to pandas timestamps.
 - I converted all the game lengths from seconds to minutes to be easier to read and analyze. 
-- I marked all the rows that have complete data with True and all rows with partial data with False. I did this since about 15% of the games have partial data only, mainly because some leagues, like the LPL, don't report all the data. I only marked them and didn't fill in any missing values because I will be dealing with missingness in the Assessment of Missingness section.- I kept only columns that would be relevant to answering my questions.
-- I also kept the barons column to use in my missingness analysis.
+- I marked all the rows that have complete data with True and all rows with partial data with False. I did this since about 15% of the games have partial data only, mainly because some leagues, like the LPL, don't report all the data. I only marked them and didn't fill in any missing values because I will be dealing with missingness in the Assessment of Missingness section.
+- I kept only columns that would be relevant to answering my questions.
+- I also kept the `barons` column to use in my missingness analysis.
 
 The head of my cleaned dataframe is shown below with a subset of the most relevant columns:
 
@@ -197,7 +198,7 @@ For my baseline model, I use a decision tree classifier with a maximum depth of 
 
 In total there is 1 quantitative feature, 1 nominal feature, and 0 ordinal features. All the steps that I perform are using a single sklearn pipeline. I made sure to limit the depth of the tree to 3 so it doesn't overfit by memorizing individual games. I used a 75/25 train/test split, splitting by game such that both teams' rows from a game are kept on the same split.
 
-After fitting the model, the accuracy when predicting on the training set was 73.82% and the accuracy when predicting on the held-out testing set was a little higher at 75.49% accuracy. I think that as a baseline model, it is reasonable but still limited. It's far better than the 50% you would get from just guessing. The training and testing sets are very close in accuracy so it doesn't appear to be overfitting. The decision tree is essentially predicting teams to win if they are ahead in gold at the 15-minute mark as the teams ahead at the 15-minute mark won about 74% of the time as I found in Step 2 (almost the same as the model's accuracy). Since the model ignores pretty much every other factor about the early game, such as kills, experience, and farming pace, there is still room to improve. 
+After fitting the model, the accuracy when predicting on the training set was 73.82% and the accuracy when predicting on the held-out testing set was a little higher at 75.49% accuracy. I think that as a baseline model, it is reasonable but still limited. It's far better than the 50% you would get from just guessing. The training and testing sets are very close in accuracy so it doesn't appear to be overfitting. The decision tree is essentially predicting teams to win if they are ahead in gold at the 15-minute mark as the teams ahead at the 15-minute mark won about 74% of the time as I found in the Bivariate Analysis section (almost the same as the model's accuracy). Since the model ignores pretty much every other factor about the early game, such as kills, experience, and farming pace, there is still room to improve. 
 
 ## Final Model
 
