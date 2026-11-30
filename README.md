@@ -132,16 +132,16 @@ For this section, we will be looking at the missingness of golddiffat15. This co
 - Null Hypothesis: The distribution of league is the same whether or not golddiffat15 is missing.
 - Alternative Hypothesis: The distribution of league is different when golddiffat15 is missing compared to when it is not missing. 
 
-The observed TVD was 0.9926 and p-value was 0.0000, which would be significant at the 0.05 significance level. Therefore we can reject the null hypothesis. The missingness of the column golddiffat15 is likely dependent on the column, league. This suggests that the mechanism for missingness is MAR. 
+The observed TVD was 0.9926 and p-value was 0.0000 (none of the shuffles reached the observed TVD), which would be significant at the 0.05 significance level. Therefore we can reject the null hypothesis. The missingness of the column golddiffat15 is likely dependent on the column, league. This suggests that the mechanism for missingness is MAR. 
 
 <iframe
   src="missingness_of_golddiffat15_for_each_league.html"
-  width="1440"
+  width="1200"
   height="400"
   frameborder="0"
 ></iframe>
 
-The above bar chart shows the distribution of leagues for rows where golddiffat15 is missing and when golddiffat15 is not missing. When golddiffat15 is missing, the rows that are missing are almost entirely from four different leagues: LDL (around 50%), LPL (around 42%), DCup and ASCI (both about 4%). When values are not missing in this column, the rows are spread across all the leagues (not including the four mentioned), with those four leagues not making an appearance at all. The remaining missing values belong to the WLDs league (0.7%), which is the World Championship with many leagues playing against each other. As shown above, all of the missing values from WLDs belong to teams in the LPL league. Since the two groups are almost entirely different, TVD ends up being close to 1, which matches the permutation test that was performed above. This supports the idea that the missingness of golddiffat15 depends on which league the game was played in. 
+The above bar chart shows the distribution of leagues for rows where golddiffat15 is missing and when golddiffat15 is not missing. When golddiffat15 is missing, the rows that are missing are almost entirely from four different leagues: LDL (around 50%), LPL (around 42%), DCup and ASCI (both about 4%). When values are not missing in this column, the rows are spread across all the leagues (not including the four mentioned), with those four leagues not making an appearance at all. The remaining missing values belong to the WLDs league (0.7%), which is the World Championship with many leagues playing against each other. All of the missing values from WLDs belong to teams in the LPL league. Since the two groups are almost entirely different, TVD ends up being close to 1, which matches the permutation test that was performed above. This supports the idea that the missingness of golddiffat15 depends on which league the game was played in. 
 
 #### An Example of a Column That the Missingness of golddiffat15 Doesn't Depend On
 
@@ -149,7 +149,7 @@ Here, I tested whether the missingness of golddiffat15 depends on the barons col
 - Null Hypothesis: The mean number of baron kills is the same whether golddiffat15 is missing or not.
 - Alternative Hypothesis: The mean number of baron kills is different when golddiffat15 is missing compared to when it is not missing. 
 
-From the results above, we can see that teams killed an average of 0.661 barons when golddiffat15 was missing and 0.676 when it was not missing. The observed value was 0.0144 and the p-value was 0.254. This p-value is above the significance level of 0.05, so I fail to reject the null hypothesis. This means that there is no evidence that the missingness of golddiffat15 is dependent on the barons column. This makes sense because the amount of barons killed in the game should not affect the missingness of the difference in gold by the 15-minute mark. As we saw above, it was dependent on which league the game was played in. 
+Teams killed an average of 0.661 barons when golddiffat15 was missing and 0.676 when it was not missing. The observed value was 0.0144 and the p-value was 0.254. This p-value is above the significance level of 0.05, so I fail to reject the null hypothesis. This means that there is no evidence that the missingness of golddiffat15 is dependent on the barons column. This makes sense because the amount of barons killed in the game should not affect the missingness of the difference in gold by the 15-minute mark. As we saw above, it was dependent on which league the game was played in. 
 
 ## Hypothesis Testing
 
