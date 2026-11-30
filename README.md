@@ -129,7 +129,7 @@ One column that could be NMAR would be ban5. This column describes a team's 5th 
 - A team was penalized in a way where a ban was made unavailable to them. This has happened in the past before where a team exploited an unintentional glitch and was penalized in this way as a result. 
 - A team intentionally let the timer run out and didn't ban a 5th champion though this is rare. This could be because they wanted a champion to stay unbanned for their own use. 
 
-In each of these three cases, the value is missing because the 5th ban doesn't exist. This means that whether the value is missing depends on the missing value itself rather than another column. This makes it NMAR. This is only NMAR for the ban5 values that are missing when previous bans are recorded. There are 444 total missing values in ban5 but only 112 fit this. The other 332 are missing when all bans are missing. They are missing mostly for the LDL or DCup league, making this likely MAR (depending on league). Extra data that could make this MAR would be if I had data describing why each ban is missing (if it was skipped, accidentally timed out, or penalized). 
+In each of these three cases, the value is missing because the 5th ban doesn't exist. This means that whether the value is missing depends on the missing value itself rather than another column. This makes it NMAR. The data is missing because of the choice itself (no ban), which I wouldn't expect any column in this dataset to predict. This is only NMAR for the ban5 values that are missing when previous bans are recorded. There are 444 total missing values in ban5 but only 112 fit this. The other 332 are missing when all bans are missing. They are missing mostly for the LDL or DCup league, making this likely MAR (depending on league). Extra data that could make this MAR would be if I had data describing why each ban is missing (if it was skipped, accidentally timed out, or penalized). 
 
 ### Missingness Dependency
 
@@ -188,7 +188,7 @@ Since the p-value is well under 0.05 (at the 5% significance level), I reject th
 
 **Metric for Evaluation: Accuracy.** I chose accuracy because there are only 2 outcomes for each game where only 1 team can win and 1 team can lose, meaning that the number of wins equals the number of losses. Because the proportions are equal, accuracy wouldn't be misleading and would be a good metric. I chose this over F1 score because F1 score is more used for datasets with class imbalances. As we already discussed, the classes here are already perfectly balanced so there is no need. 
 
-**Considerations to Time of Prediction:** For this, I can only use the "at15" columns which are columns describing stats at the 15-minute mark. This includes columns like golddiff, xpdiff, csdiff, kills, opp_kills, gold, and opp_gold. I can also use side, league, playoffs, teamname, and date though it is debatable how useful some of those columns could be. Additionally, I can also use firstdragon, firstblood, and firstherald as these are usually taken before the 15-minute mark. Some columns that could be unusable are firsttower (mostly happens within the first 15 minutes but could also happen later), result (the thing I'm predicting), gamelength_min, and barons (spawns after 20 minutes). 
+**Considerations to Time of Prediction:** For this, I can use the "at15" columns which are columns describing stats at the 15-minute mark. This includes columns like golddiff, xpdiff, csdiff, kills, opp_kills, gold, and opp_gold. I can also use side, league, playoffs, teamname, and date though it is debatable how useful some of those columns could be. Some columns that could be unusable are firsttower (mostly happens within the first 15 minutes but could also happen later), result (the thing I'm predicting), gamelength_min, and barons (spawns after 20 minutes). Additionally, firstdragon, firstblood, and firstherald could be unusable as although they do usually happen before 15 minutes, they may happen later in drawn out or slow games.
 
 I will only use complete games since partial games don't have stats for the 15-minute mark.
 
@@ -206,13 +206,13 @@ After fitting the model, the accuracy when predicting on the training set was 73
 
 For my final model, I chose to use a random forest classifier, which trains many decision trees on random samples of the data and combines their votes at the end. This was a natural next step to take with my base model being a decision tree. This usually makes the model more accurate and less likely to overfit. 
 
-For the features, I kept `golddiffat15` and `side` from the baseline and added:
+For the features, I kept `golddiffat15` and `side` from the baseline (with the same processing) and added:
 - `kill_diff15`: This is an engineered feature that is calculated by subtracting the opponent's kills from your own kills at 15 minutes. This can be helpful as although we have gold, it doesn't tell us anything about which team has been winning more fights. 
 - `gold_share15`: This is an engineered feature that is the amount of gold a team has relative to the total amount of gold across both teams at 15 minutes. This gives us a better idea of how well a team is doing in gold relative to that specific game. For example, a 2,000 gold lead would be more impactful in a slow game as opposed to a fast game. 
 - `xpdiffat15` and `csdiffat15`: The XP difference determines the levels of champions and CS difference shows how many minions and monsters a team kills, essentially giving us information about lane control. Both of these statistics are not covered by gold difference alone.
-- `league`: Some leagues may differ in their play style and how often early leads turn into wins. This can give us additional information on how the model should predict. 
+- `league`: Some leagues may differ in their play style and how often early leads turn into wins. This can give us additional information on how the model should predict. I one-hot encoded this feature
 
-I didn't scale any of the features, since that has no effect on decision trees. For hyperparameters, I tuned (via GridSearchCV):
+All the steps that I perform are using a single sklearn pipeline. I didn't scale any of the features, since that has no effect on decision trees. For hyperparameters, I tuned (via GridSearchCV):
 - `max_depth`: How deep can the tree go, so that overfitting does not become a problem.
 - `min_samples_leaf`: The minimum number of team-games at the end of each branch, so that the tree doesn't try to fit many small and noisy groups.
 - `n_estimators`: The number of trees. Although more trees can be more stable in their predictions, it takes a longer time to train.
