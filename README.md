@@ -62,7 +62,7 @@ The head of my cleaned dataframe is shown below with a subset of the most releva
 
 <iframe
   src="gamelength_histogram.html"
-  width="800"
+  width="100%"
   height="400"
   frameborder="0"
 ></iframe>
@@ -70,7 +70,7 @@ The above histogram shows the distribution of game length in 2022 professional m
 
 <iframe
   src="gold_lead_histogram.html"
-  width="800"
+  width="100%"
   height="400"
   frameborder="0"
 ></iframe>
