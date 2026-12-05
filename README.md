@@ -70,7 +70,7 @@ The head of my cleaned dataframe is shown below with a subset of the most releva
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
-The above histogram shows the distribution of game length in 2022 professional matches. The games are in minutes with one count per game. The histogram shows that most games last roughly 26-37 minutes, with a typical game being around 31 minutes long. Very short games (13 minutes) and very long games (60 minutes) are incredibly rare. The tail on this histogram is longer on the right side, meaning this is a bit right skewed. This shows that the few games that run longer than usual run much longer, while very short games are less extreme.
+The above histogram shows the distribution of game length in 2022 professional matches where most games last roughly 26-37 minutes, with a typical game being around 31 minutes long. Very short games (13 minutes) and very long games (60 minutes) are incredibly rare. The distribution is a bit right-skewed, showing that the few games that run longer than usual run much longer, while very short games are less extreme.
 
 <iframe
   src="gold_lead_histogram.html"
@@ -79,7 +79,7 @@ The above histogram shows the distribution of game length in 2022 professional m
   frameborder="0"
   style="display: block; margin: 0 auto;"
 ></iframe>
-The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. A bar at 0 means that they are equal in gold count, and a bar at 5k means that one team was ahead by 5,000 gold. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare. Since most games are close in gold difference at the 15-minute mark, even small gold leads could be a meaningful advantage. 
+The above histogram shows the size of gold lead of the leading team (regardless of who's leading) at 15 minutes into the match. The distribution we see is right-skewed. Most of the games were fairly close, where most leads were under 3,500 gold, and leads over 8,500 gold are rare, so even small gold leads could be a meaningful advantage. 
 ### Bivariate Analysis
 
 <iframe
@@ -90,7 +90,7 @@ The above histogram shows the size of gold lead of the leading team (regardless 
   style="display: block; margin: 0 auto;"
 ></iframe>
 
-The above bar chart shows the win rate of the teams that got each of the four first objectives vs. the teams that didn't. Naturally, because every game has one team that got the objective and one that didn't, each pair of bars adds up to 1. The blue bar is for the win rate of the team that got the first objective and orange bar is for the teams that didn't. This shows that securing any of the four first objectives correlates with winning more often. This doesn't prove causality as it could be that stronger teams are naturally better at taking first objectives than weaker teams. The gap is about 61% to 39% for first blood, 58% to 42% for first dragon, 58% to 42% for first herald, and 68% to 32% for first tower. One thing that stands out is that first tower has the largest gap and the gaps for first dragon and first herald are nearly identical. 
+The above bar chart shows the win rate of the teams that got each of the four first objectives vs. the teams that didn't. This shows that securing any of the four first objectives correlates with winning more often. This doesn't prove causality as it could be that stronger teams are naturally better at taking first objectives than weaker teams. The gap is about 61% to 39% for first blood, 58% to 42% for first dragon, 58% to 42% for first herald, and 68% to 32% for first tower. One thing that stands out is that first tower has the largest gap and the gaps for first dragon and first herald are nearly identical. 
 
 <iframe
   src="gold_difference_by_result.html"
@@ -100,7 +100,7 @@ The above bar chart shows the win rate of the teams that got each of the four fi
   style="display: block; margin: 0 auto;"
 ></iframe>
 
-The above boxplot shows the distribution of gold difference at the 15-minute mark, split into winning and losing teams. We can see that the winners' median is about +1,500 gold and the losers' median is correspondingly behind. Because each game has one winner and loser, the gold differences of the two are just mirror images. The two boxes barely overlap so this shows that early gold difference could be a strong predictor for who wins the game. The winners' box sits almost entirely above 0, showing that the difference in gold is strongly associated with winning. The dots do show that some teams manage to win despite having a large gold deficit 15 minutes into the game. 
+The above boxplot shows the distribution of gold difference at the 15-minute mark, split into winning and losing teams. We can see that the winners' median is about +1,500 gold and the losers' median is correspondingly behind. The winners' box sits almost entirely above 0, showing that the difference in gold is strongly associated with winning. The dots do show that some teams manage to win despite having a large gold deficit 15 minutes into the game. 
 
 ### Interesting Aggregates
 
